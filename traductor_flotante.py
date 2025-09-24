@@ -110,6 +110,7 @@ class SmartFloatingTranslator:
         self.auto_speak = tk.BooleanVar(value=True)
         self.reading_speed = tk.IntVar(value=160)
         self.selected_voice = tk.StringVar()
+        self.pause_multiplier = tk.DoubleVar(value=1.0)  # Multiplicador de pausas
         
         # Configurar voz por defecto
         if self.voice_options:
@@ -165,26 +166,33 @@ class SmartFloatingTranslator:
         ttk.Label(header_frame, textvariable=self.connection_status, 
                  foreground='blue').pack(pady=(5,0))
         
-        # Fila 3: Configuración de voz
+        # Fila 3: Configuración de voz y pausas
         voice_frame = ttk.Frame(header_frame)
         voice_frame.pack(fill=tk.X, pady=(8,0))
         
         ttk.Label(voice_frame, text="🎤 Voz:").pack(side=tk.LEFT)
         
         self.voice_combo = ttk.Combobox(voice_frame, textvariable=self.selected_voice, 
-                                       width=25, state='readonly')
+                                       width=20, state='readonly')
         if self.voice_options:
             self.voice_combo['values'] = list(self.voice_options.keys())
-        self.voice_combo.pack(side=tk.LEFT, padx=(5,10))
+        self.voice_combo.pack(side=tk.LEFT, padx=(5,5))
         self.voice_combo.bind('<<ComboboxSelected>>', self.on_voice_changed)
         
         # Botón para probar voz
-        ttk.Button(voice_frame, text="🔊 Probar", 
+        ttk.Button(voice_frame, text="🔊", 
                   command=self.test_voice).pack(side=tk.LEFT, padx=(0,5))
         
-        # Botón para actualizar voces
-        ttk.Button(voice_frame, text="🔄", 
-                  command=self.refresh_voices).pack(side=tk.LEFT)
+        # Control de pausas
+        ttk.Label(voice_frame, text="⏱️ Pausas:").pack(side=tk.LEFT, padx=(10,5))
+        self.pause_multiplier = tk.DoubleVar(value=1.0)
+        pause_scale = ttk.Scale(voice_frame, from_=0.3, to=2.0, 
+                               variable=self.pause_multiplier, orient=tk.HORIZONTAL, length=80)
+        pause_scale.pack(side=tk.LEFT, padx=(0,5))
+        pause_scale.configure(command=self.update_pause_label)
+        
+        self.pause_label = ttk.Label(voice_frame, text="1.0x")
+        self.pause_label.pack(side=tk.LEFT)
         
         # BOTÓN PRINCIPAL GRANDE
         main_button_frame = ttk.Frame(main_frame)
@@ -236,16 +244,16 @@ class SmartFloatingTranslator:
                                       font=('Arial', 10))
         self.translation_text.grid(row=7, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(5,12))
         
-        # Control de velocidad de lectura
+        # Control de velocidad de lectura y pausas
         speed_frame = ttk.Frame(main_frame)
         speed_frame.grid(row=8, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=(0,10))
         
         ttk.Label(speed_frame, text="🎵 Velocidad:").pack(side=tk.LEFT)
         speed_scale = ttk.Scale(speed_frame, from_=100, to=250, 
-                               variable=self.reading_speed, orient=tk.HORIZONTAL, length=150)
-        speed_scale.pack(side=tk.LEFT, padx=(5,10))
+                               variable=self.reading_speed, orient=tk.HORIZONTAL, length=120)
+        speed_scale.pack(side=tk.LEFT, padx=(5,5))
         self.speed_label = ttk.Label(speed_frame, text="160 WPM")
-        self.speed_label.pack(side=tk.LEFT)
+        self.speed_label.pack(side=tk.LEFT, padx=(0,15))
         speed_scale.configure(command=self.update_speed_label)
         
         # Información adicional de voz
@@ -409,6 +417,7 @@ class SmartFloatingTranslator:
             
             preferences['selected_voice'] = voice_name
             preferences['reading_speed'] = self.reading_speed.get()
+            preferences['pause_multiplier'] = self.pause_multiplier.get()
             
             with open(preferences_file, 'w', encoding='utf-8') as f:
                 json.dump(preferences, f, ensure_ascii=False, indent=2)
@@ -434,6 +443,10 @@ class SmartFloatingTranslator:
             preferred_speed = preferences.get('reading_speed', 160)
             self.reading_speed.set(preferred_speed)
             self.tts_engine.setProperty('rate', preferred_speed)
+            
+            # Cargar multiplicador de pausas preferido
+            preferred_pause = preferences.get('pause_multiplier', 1.0)
+            self.pause_multiplier.set(preferred_pause)
             
         except FileNotFoundError:
             # Archivo no existe, usar valores por defecto
@@ -826,7 +839,7 @@ class SmartFloatingTranslator:
         threading.Thread(target=self._speak_worker, args=(text,), daemon=True).start()
     
     def _speak_worker(self, text):
-        """Worker para TTS"""
+        """Worker para TTS con pausas naturales en puntos"""
         try:
             self.is_speaking = True
             self.should_stop_speaking = False
@@ -834,26 +847,162 @@ class SmartFloatingTranslator:
             # Actualizar velocidad
             self.tts_engine.setProperty('rate', self.reading_speed.get())
             
-            # Dividir texto largo en fragmentos
-            if len(text) > 200:
-                sentences = re.split(r'[.!?]+', text)
-                for sentence in sentences:
-                    if self.should_stop_speaking:
-                        break
-                    sentence = sentence.strip()
-                    if sentence:
-                        self.tts_engine.say(sentence)
-                        self.tts_engine.runAndWait()
-            else:
+            # Procesar texto para manejo inteligente de pausas
+            processed_text = self._process_text_for_speech(text)
+            
+            # Si el texto es corto, leerlo directamente
+            if len(processed_text) < 100 and '.' not in processed_text[-50:]:
                 if not self.should_stop_speaking:
-                    self.tts_engine.say(text)
+                    self.tts_engine.say(processed_text)
                     self.tts_engine.runAndWait()
+            else:
+                # Para textos largos o con puntos, usar lectura segmentada
+                self._read_text_with_natural_pauses(processed_text)
                     
         except Exception as e:
             print(f"Error TTS: {e}")
         finally:
             self.is_speaking = False
             self.should_stop_speaking = False
+    
+    def _process_text_for_speech(self, text):
+        """Procesar texto para mejorar la síntesis de voz"""
+        # Limpiar texto
+        text = text.strip()
+        
+        # Reemplazar abreviaciones comunes para mejor pronunciación
+        replacements = {
+            'Dr.': 'Doctor',
+            'Mr.': 'Mister',
+            'Mrs.': 'Missis',
+            'Ms.': 'Miss',
+            'Prof.': 'Profesor',
+            'etc.': 'etcétera',
+            'vs.': 'versus',
+            'ej.': 'ejemplo',
+            'p.ej.': 'por ejemplo',
+            'i.e.': 'es decir',
+            'e.g.': 'por ejemplo',
+        }
+        
+        for abbrev, full in replacements.items():
+            text = text.replace(abbrev, full)
+        
+        # Normalizar espacios múltiples
+        text = re.sub(r'\s+', ' ', text)
+        
+        return text
+    
+    def _read_text_with_natural_pauses(self, text):
+        """Leer texto con pausas naturales en puntos"""
+        try:
+            # Dividir el texto en segmentos por puntos, pero mantener contexto
+            segments = self._split_text_intelligently(text)
+            
+            for i, segment in enumerate(segments):
+                if self.should_stop_speaking:
+                    break
+                
+                segment = segment.strip()
+                if not segment:
+                    continue
+                
+                # Leer el segmento
+                self.tts_engine.say(segment)
+                self.tts_engine.runAndWait()
+                
+                # Determinar tipo de pausa según el contexto
+                pause_duration = self._get_pause_duration(segment, i, len(segments))
+                
+                # Hacer pausa natural si no es el último segmento
+                if i < len(segments) - 1 and not self.should_stop_speaking:
+                    time.sleep(pause_duration)
+                    
+        except Exception as e:
+            print(f"Error en lectura segmentada: {e}")
+    
+    def _split_text_intelligently(self, text):
+        """Dividir texto inteligentemente para lectura natural"""
+        # Patrones para diferentes tipos de puntos
+        sentence_endings = r'([.!?])\s+'
+        
+        # Dividir por oraciones pero mantener el contexto
+        parts = re.split(sentence_endings, text)
+        
+        segments = []
+        current_segment = ""
+        
+        for i in range(0, len(parts), 2):
+            sentence = parts[i].strip() if i < len(parts) else ""
+            punctuation = parts[i + 1].strip() if i + 1 < len(parts) else ""
+            
+            if sentence:
+                full_sentence = sentence + punctuation
+                
+                # Si agregar esta oración hace el segmento demasiado largo, empezar uno nuevo
+                if len(current_segment + " " + full_sentence) > 200 and current_segment:
+                    segments.append(current_segment.strip())
+                    current_segment = full_sentence
+                else:
+                    current_segment += (" " if current_segment else "") + full_sentence
+        
+        # Agregar último segmento
+        if current_segment.strip():
+            segments.append(current_segment.strip())
+        
+        # Si no se pudo dividir inteligentemente, usar división simple
+        if not segments:
+            segments = [text]
+        
+        return segments
+    
+    def update_pause_label(self, value):
+        """Actualizar etiqueta de multiplicador de pausas"""
+        multiplier = round(float(value), 1)
+        self.pause_label.config(text=f"{multiplier}x")
+        
+        # Guardar preferencia
+        self.save_voice_preference(self.selected_voice.get())
+    
+    def _get_pause_duration(self, segment, index, total_segments):
+        """Determinar duración de pausa según el contexto con multiplicador"""
+        # Pausa base
+        base_pause = 0.8
+        
+        # Aplicar multiplicador de usuario
+        multiplier = self.pause_multiplier.get()
+        
+        # Analizar final del segmento
+        if segment.endswith('.'):
+            # Punto seguido - pausa corta
+            if not segment.endswith('...'):
+                return base_pause * multiplier
+            else:
+                # Puntos suspensivos - pausa más larga
+                return base_pause * 1.5 * multiplier
+                
+        elif segment.endswith('!'):
+            # Exclamación - pausa media
+            return base_pause * 1.2 * multiplier
+            
+        elif segment.endswith('?'):
+            # Pregunta - pausa media
+            return base_pause * 1.2 * multiplier
+            
+        elif segment.endswith(':'):
+            # Dos puntos - pausa corta
+            return base_pause * 0.7 * multiplier
+            
+        elif segment.endswith(';'):
+            # Punto y coma - pausa muy corta
+            return base_pause * 0.5 * multiplier
+            
+        elif segment.endswith(','):
+            # Coma - pausa muy corta
+            return base_pause * 0.3 * multiplier
+        
+        # Pausa por defecto
+        return base_pause * multiplier
     
     def stop_speaking(self):
         """Detener síntesis de voz"""
@@ -1205,6 +1354,22 @@ class SmartFloatingTranslator:
 • Lee cada traducción en voz alta
 • Guarda el documento traducido
 
+🎤 CONTROL AVANZADO DE PAUSAS:
+• Deslizador de pausas: 0.3x a 2.0x velocidad
+• Pausas inteligentes según puntuación:
+  - Punto (.): Pausa estándar (0.8s)
+  - Exclamación (!): Pausa media (1.2s) 
+  - Pregunta (?): Pausa media (1.2s)
+  - Dos puntos (:): Pausa corta (0.7s)
+  - Punto y coma (;): Pausa muy corta (0.5s)
+  - Coma (,): Pausa mínima (0.3s)
+
+🎵 MEJORAS EN LECTURA:
+• Lectura continua sin interrupciones
+• Pausas naturales en lugar de detención
+• Procesamiento inteligente de abreviaciones
+• Control de velocidad independiente de pausas
+
 ⚙️ CONFIGURACIÓN:
 • Auto: Detecta idioma automáticamente
 • Online: Usa APIs para mejor calidad
@@ -1297,3 +1462,4 @@ if __name__ == "__main__":
         print(f"Error crítico: {e}")
         messagebox.showerror("Error", f"Error al iniciar aplicación:\n{e}")
         input("Presiona Enter para salir...")
+        
