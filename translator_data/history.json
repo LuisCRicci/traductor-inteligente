@@ -1,0 +1,149 @@
+[
+  {
+    "timestamp": "2025-09-24T16:23:51.011314",
+    "source_lang": "en",
+    "original": "You can multiply Tensors like so:",
+    "translation": "Puedes multiplicar los tensores así:",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:24:05.977056",
+    "source_lang": "en",
+    "original": "You can multiply Tensors like so:",
+    "translation": "Puedes multiplicar los tensores así:",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:39:15.215140",
+    "source_lang": "en",
+    "original": "And compute dot product of matrices:",
+    "translation": "Y calcular el producto escalar de matrices:",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:39:27.544726",
+    "source_lang": "en",
+    "original": "And compute dot product of matrices:",
+    "translation": "Y calcular el producto escalar de matrices:",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:39:56.913937",
+    "source_lang": "en",
+    "original": "You can multiply Tensors like so:",
+    "translation": "Puedes multiplicar los tensores así:",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:40:14.515683",
+    "source_lang": "en",
+    "original": "That seems reasonable :) You can do the same thing using something more human friendly:",
+    "translation": "Eso parece razonable :) Puedes hacer lo mismo usando algo más humano:",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:40:40.623274",
+    "source_lang": "en",
+    "original": "TensorFlow allows you to define and run operations on Tensors. Tensors are data-containers that\ncan be of arbitrary dimension - scalars, vectors, matrices, etc. You can put numbers (floats and ints)\nand strings into Tensors.\nLet’s create a simple Tensor:",
+    "translation": "TensorFlow le permite definir y ejecutar operaciones en Tensors. Los tensores son contenedores de datos que\npuede ser de dimensión arbitraria: escalares, vectores, matrices, etc. Puedes poner números (flotadores y enteros)\ny cuerdas en Tensores.\nVamos a crear un tensor simple:",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:43:58.286495",
+    "source_lang": "en",
+    "original": "9\treal-world\tAI\tprojects\tleveraging\tmachine\tlearning\tand\tdeep\tlearning\twith\nTensorFlow\tand\tKeras",
+    "translation": "9 \tproyectos de IA del mundo real\t\t\tque aprovechan\tel aprendizaje automático\t\ty\tel aprendizaje profundo\t\tcon\nTensorFlow\ty\tKeras",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:45:34.794159",
+    "source_lang": "en",
+    "original": "Mapt\tis\tan\tonline\tdigital\tlibrary\tthat\tgives\tyou\tfull\taccess\tto\tover\t5,000\tbooks\nand\tvideos,\tas\twell\tas\tindustry\tleading\ttools\tto\thelp\tyou\tplan\tyour\tpersonal\ndevelopment\tand\tadvance\tyour\tcareer.\tFor\tmore\tinformation,\tplease\tvisit\tour\nwebsite.",
+    "translation": "Mapt\tes\tuna\tbiblioteca digital en línea\t\t\tque\tte da\t\tacceso completo\t\ta\tmás de\t5.000\tlibros\ny\tvideos,\tasí como\t\t\therramientas líderes en la industria\t\t\tpara\tayudarlo a\t\tplanificar\tsu\t\ndesarrollo\ty\tavance\ten su\tcarrera.\tPara obtener\tmás\tinformación,\tvisite\t\tnuestro\nsitio web.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:46:08.970810",
+    "source_lang": "en",
+    "original": "Mapt\tis\tan\tonline\tdigital\tlibrary\tthat\tgives\tyou\tfull\taccess\tto\tover\t5,000\tbooks\nand\tvideos,\tas\twell\tas\tindustry\tleading\ttools\tto\thelp\tyou\tplan\tyour\tpersonal\ndevelopment\tand\tadvance\tyour\tcareer.\tFor\tmore\tinformation,\tplease\tvisit\tour\nwebsite.",
+    "translation": "Mapt\tes\tuna\tbiblioteca digital en línea\t\t\tque\tte da\t\tacceso completo\t\ta\tmás de\t5.000\tlibros\ny\tvideos,\tasí como\t\t\therramientas líderes en la industria\t\t\tpara\tayudarlo a\t\tplanificar\tsu\t\ndesarrollo\ty\tavance\ten su\tcarrera.\tPara obtener\tmás\tinformación,\tvisite\t\tnuestro\nsitio web.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:47:36.546300",
+    "source_lang": "en",
+    "original": "Spend\tless\ttime\tlearning\tand\tmore\ttime\tcoding\twith\tpractical\teBooks\tand\nVideos\tfrom\tover\t4,000\tindustry\tprofessionals",
+    "translation": "Dedique\tmenos\ttiempo\ta aprender\ty\tmás\ttiempo\ta codificar\tcon\tlibros electrónicos prácticos\t\ty\nVídeos\tde\tmás de\t4.000\tprofesionales del sector",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:48:04.285506",
+    "source_lang": "en",
+    "original": "Mapt\tis\tan\tonline\tdigital\tlibrary\tthat\tgives\tyou\tfull\taccess\tto\tover\t5,000\tbooks",
+    "translation": "Mapt\tes\tuna\tbiblioteca digital en línea\t\t\tque\tte da\t\tacceso completo\t\ta\tmás de\t5.000\tlibros",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:48:23.480538",
+    "source_lang": "en",
+    "original": "and\tvideos,\tas\twell\tas\tindustry\tleading\ttools\tto\thelp\tyou\tplan\tyour\tpersonal\ndevelopment\tand\tadvance\tyour\tcareer.\tFor\tmore\tinformation,\tplease\tvisit\tour\nwebsite.",
+    "translation": "y\tvideos,\tasí como\t\t\therramientas líderes en la industria\t\t\tpara\tayudarlo a\t\tplanificar\tsu\t\ndesarrollo\ty\tavance\ten su\tcarrera.\tPara obtener\tmás\tinformación,\tvisite\t\tnuestro\nsitio web.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:49:08.341987",
+    "source_lang": "en",
+    "original": "Did\tyou\tknow\tthat\tPackt\toffers\teBook\tversions\tof\tevery\tbook\tpublished,\twith\nPDF\tand\tePub\tfiles\tavailable?\tYou\tcan\tupgrade\tto\tthe\teBook\tversion\tat\t www.packt.\ncom\tand\tas\ta\tprint\tbook\tcustomer,\tyou\tare\tentitled\tto\ta\tdiscount\ton\tthe\teBook\ncopy.\tGet\tin\ttouch\twith\tus\tat\tcustomercare@packtpub.com\tfor\tmore\tdetails.",
+    "translation": "¿Sabía\t\t\tque\tPackt\tofrece\tversiones de libros electrónicos\t\tde\ttodos los\tlibros\tpublicados,\tcon\n¿Archivos PDF\ty\tePub\t\tdisponibles?\tPuede\t\tactualizar\ta\tla versión de\tlibro electrónico\t\ten\t www.packt.\n\ty\tcomo\tcliente de\tlibros impresos\t,\t\ttiene\tderecho a\t\t\tun\tdescuento\ten\tel\tlibro electrónico\n\tpóngase\ten\tcontacto\tcon\tnosotros\ten customercare@packtpub.com\tpara\t\tobtener más\tdetalles.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:49:47.493778",
+    "source_lang": "en",
+    "original": "You\tcan\tupgrade\tto\tthe\teBook\tversion\tat\t www.packt.\ncom\tand\tas\ta\tprint\tbook\tcustomer,\tyou\tare\tentitled\tto\ta\tdiscount\ton\tthe\teBook\ncopy.\tGet\tin\ttouch\twith\tus\tat\tcustomercare@packtpub.com\tfor\tmore\tdetails.",
+    "translation": "Puede\t\tactualizar\ta\tla versión de\tlibro electrónico\t\ten\t www.packt.\n\ty\tcomo\tcliente de\tlibros impresos\t,\t\ttiene\tderecho a\t\t\tun\tdescuento\ten\tel\tlibro electrónico\n\tpóngase\ten\tcontacto\tcon\tnosotros\ten customercare@packtpub.com\tpara\t\tobtener más\tdetalles.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:50:25.032453",
+    "source_lang": "en",
+    "original": "nd\tas\ta\tprint\tbook\tcustomer,\tyou\tare\tentitled\tto\ta\tdiscount\ton\tthe\teBook\ncopy.\tGet\tin\ttouch\twith\tus\tat\tcustomercare@packtpub.com\tfor\tmore\tdetails.",
+    "translation": "y\tcomo\tcliente de\tlibros impresos\t,\t\ttiene\t\tderecho\ta\tun\tdescuento\ten\tel\tlibro electrónico\n\tpóngase\ten\tcontacto\tcon\tnosotros\ten customercare@packtpub.com\tpara\t\tobtener más\tdetalles.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:50:47.487692",
+    "source_lang": "en",
+    "original": "At\t www.packt.com,\tyou\tcan\talso\tread\ta\tcollection\tof\tfree\ttechnical\tarticles,\tsign\tup\nfor\ta\trange\tof\tfree\tnewsletters,\tand\treceive\texclusive\tdiscounts\tand\toffers\ton\nPackt\tbooks\tand\teBooks.",
+    "translation": "En\t www.packt.com,\ttambién puede\t\t\tleer\tuna\tcolección\tde\tartículos técnicos gratuitos\t,\t\tregistrarse\t\npara\tuna\tgama\tde\tboletines gratuitos,\t\ty\trecibir\tdescuentos y ofertas exclusivas\t\t\t\ten\nPackt\tbooks\ty\teBooks.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:50:58.328339",
+    "source_lang": "en",
+    "original": "At\t www.packt.com,\tyou\tcan\talso\tread\ta\tcollection\tof\tfree\ttechnical\tarticles,\tsign\tup\nfor\ta\trange\tof\tfree\tnewsletters,\tand\treceive\texclusive\tdiscounts\tand\toffers\ton\nPackt\tbooks\tand\teBooks.",
+    "translation": "En\t www.packt.com,\ttambién puede\t\t\tleer\tuna\tcolección\tde\tartículos técnicos gratuitos\t,\t\tregistrarse\t\npara\tuna\tgama\tde\tboletines gratuitos,\t\ty\trecibir\tdescuentos y ofertas exclusivas\t\t\t\ten\nPackt\tbooks\ty\teBooks.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:51:13.405806",
+    "source_lang": "en",
+    "original": "you\tcan\talso\tread\ta\tcollection\tof\tfree\ttechnical\tarticles,\tsign\tup\nfor\ta\trange\tof\tfree\tnewsletters,\tand\treceive\texclusive\tdiscounts\tand\toffers\ton\nPackt\tbooks\tand\teBooks.",
+    "translation": "también puede\t\t\tleer\tuna\tcolección\tde\tartículos técnicos gratuitos\t,\t\tregistrarse\t\npara\tuna\tgama\tde\tboletines gratuitos,\t\ty\trecibir\tdescuentos y ofertas exclusivas\t\t\t\ten\nPackt\tbooks\ty\teBooks.",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:51:48.772146",
+    "source_lang": "en",
+    "original": "About\tthe\tauthor\nSantanu\tPattanayak\tworks\tas\ta\tStaff\tMachine\tLearning\tSpecialist\tat\nQualcomm\tCorp\tR&D\tand\tis\tan\tauthor\tof\tthe\tdeep\tlearning\tbook\tPro\tDeep\nLearning\twith\tTensorFlow\t-\tA\tMathematical\tApproach\tto\tAdvanced\tArtificial\nIntelligence\tin\tPython.\tHe\thas\taround\t12\tyears\tof\twork\texperience\tand\thas\nworked\tat\tGE,\tCapgemini,\tand\tIBM\tbefore\tjoining\tQualcomm.\tHe\tgraduated\nwith\ta\tdegree\tin\telectrical\tengineering\tfrom\tJadavpur\tUniversity,\tKolkata\tand\tis\nan\tavid\tmath\tenthusiast.\tSantanu\tis\tcurrently\tpursuing\ta\tmaster's\tdegree\tin\tdata\nscience\tfrom\tIndian\tInstitute\tof\tTechnology\t(IIT),\tHyderabad.\tHe\talso\nparticipates\tin\tKaggle\tcompetitions\tin\this\tspare\ttime\twhere\the\tranks\tin\ttop\t500.\nCurrently,\the\tresides\tin\tBangalore\twith\this\twife.",
+    "translation": "Sobre\tel\tautor\nSantanu\tPattanayak\ttrabaja\tcomo\tespecialista en\taprendizaje automático del personal\t\t\t\ten\nQualcomm\tCorp\tR&D\ty\tes\t\tautor\tdel\t\tlibro de aprendizaje profundo\t\t\tPro\tDeep\nAprendizaje\tcon\tTensorFlow:\t\tun\tenfoque matemático\t\tpara el\taprendizaje artificial avanzado\t\nInteligencia\ten\tPython. Tiene\t\talrededor\tde 12\taños\tde\texperiencia laboral\t\ty\tha\ntrabajó\ten\tGE,\tCapgemini\te\tIBM\tantes de\tunirse a\tQualcomm Se\tgraduó\ncon\tuna\tlicenciatura\ten\tingeniería eléctrica\t\tde la Universidad de\tJadavpur,\t\tCalcuta\ty\tes\nunávido\tentusiasta\tde las matemáticas.\t Santanu\testá\tcursando\t\tun\tmáster\t\ten\tdatos\n\tdel\tInstituto Indio\t\tde\tTecnología\t(IIT),\tHyderabad. También\t\nparticipa\ten\tcompeticiones de Kaggle\t\ten\tsu\ttiempo libre\t,\tdonde\tse\tclasifica entre\tlos\t500 mejores.\t Actualmente \treside\t\ten\tBangalore\tcon\tsu\tesposa",
+    "method": "online"
+  },
+  {
+    "timestamp": "2025-09-24T16:52:35.740896",
+    "source_lang": "en",
+    "original": "He\thas\taround\t12\tyears\tof\twork\texperience\tand\thas\nworked\tat\tGE,\tCapgemini,\tand\tIBM\tbefore\tjoining\tQualcomm.\tHe\tgraduated\nwith\ta\tdegree\tin\telectrical\tengineering\tfrom\tJadavpur\tUniversity,\tKolkata\tand\tis\nan\tavid\tmath\tenthusiast.\tSantanu\tis\tcurrently\tpursuing\ta\tmaster's\tdegree\tin\tdata\nscience\tfrom\tIndian\tInstitute\tof\tTechnology\t(IIT),\tHyderabad",
+    "translation": "Tiene\t\talrededor de\t12\taños\tde\texperiencia laboral\t\ty\tha\ntrabajó\ten\tGE,\tCapgemini\te\tIBM\tantes de\tunirse a\tQualcomm.\tSe\tgraduó\ncon\tuna\tlicenciatura\ten\tingeniería eléctrica\t\tde la Universidad de\tJadavpur,\t\tCalcuta\ty\tes\nunávido\tentusiasta\tde las matemáticas.\t\tSantanu\testá\tcursando\t\tun\tmáster\t\ten\tdatos\nciencia\tdel\tInstituto Indio\t\tde\tTecnología\t(IIT),\tHyderabad",
+    "method": "online"
+  }
+]
